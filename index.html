@@ -1,0 +1,229 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Contáctanos</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, sans-serif;
+}
+
+body{
+    background:#fbe6ef;
+    color:#333;
+}
+
+header{
+    display:flex;
+    justify-content:center;
+    gap:50px;
+    padding:25px;
+}
+
+header a{
+    text-decoration:none;
+    color:#c43d7f;
+    font-weight:bold;
+}
+
+.btn-menu{
+    background:#ff5fa2;
+    color:white;
+    padding:10px 25px;
+    border-radius:25px;
+}
+
+.container{
+    width:90%;
+    margin:auto;
+    display:flex;
+    justify-content:space-between;
+    gap:40px;
+    padding:50px 0;
+}
+
+.info{
+    width:40%;
+}
+
+.info h1{
+    font-size:60px;
+    color:#8a1c5c;
+    margin-bottom:15px;
+}
+
+.info p{
+    font-size:20px;
+    margin-bottom:30px;
+}
+
+.card{
+    background:white;
+    border-radius:20px;
+    padding:20px;
+    margin-bottom:20px;
+    box-shadow:0 4px 10px rgba(0,0,0,0.08);
+}
+
+.card h3{
+    color:#8a1c5c;
+    margin-bottom:5px;
+}
+
+.formulario{
+    width:55%;
+    background:white;
+    padding:35px;
+    border-radius:30px;
+    box-shadow:0 4px 15px rgba(0,0,0,0.08);
+}
+
+.formulario h2{
+    color:#8a1c5c;
+    margin-bottom:20px;
+}
+
+input, textarea{
+    width:100%;
+    padding:15px;
+    margin-bottom:15px;
+    border:2px solid #ffd1e2;
+    border-radius:15px;
+    outline:none;
+}
+
+textarea{
+    height:150px;
+    resize:none;
+}
+
+button{
+    width:100%;
+    padding:15px;
+    border:none;
+    border-radius:20px;
+    background:#ff4f97;
+    color:white;
+    font-size:18px;
+    font-weight:bold;
+    cursor:pointer;
+}
+
+button:hover{
+    background:#e83e85;
+}
+
+footer{
+    text-align:center;
+    padding:25px;
+    color:#8a1c5c;
+    font-size:22px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="info">
+        <h1>Contáctanos</h1>
+        <p>Estamos aquí para ayudarte. Escríbenos por cualquiera de nuestros medios.</p>
+
+        <div class="card">
+            <h3>📞 Teléfono</h3>
+            <p>0969417046</p>
+        </div>
+
+        <div class="card">
+            <h3>📧 Correo</h3>
+            <p>mantenimientodehardware@gmail.com</p>
+        </div>
+
+        <div class="card">
+            <h3>📍 Dirección</h3>
+            <p>Guayaquil, Ecuador </p>
+        </div>
+
+        <div class="card">
+            <h3>🕒 Horario</h3>
+            <p>Lunes a Viernes 8:00 a.m. - 5:00 p.m.</p>
+        </div>
+    </div>
+
+    <div class="formulario">
+        <h2>Envíanos un mensaje</h2>
+
+        <form onsubmit="enviarMensaje(event)">
+            <input type="text" placeholder="Nombre completo" required>
+            <input type="email" placeholder="Correo electrónico" required>
+            <input type="tel" placeholder="Teléfono">
+            <textarea placeholder="Tu mensaje" required></textarea>
+
+            <button type="submit">ENVIAR MENSAJE</button>
+        </form>
+    </div>
+
+</div>
+
+<footer>
+    💖 ¡Gracias por visitar nuestra página!
+</footer>
+
+<script>
+function enviarMensaje(event){
+    event.preventDefault();
+
+    let nuevaVentana = window.open("", "_blank");
+
+    nuevaVentana.document.write(`
+    <html>
+    <head>
+        <title>Mensaje Enviado</title>
+        <style>
+            body{
+                font-family:Arial, sans-serif;
+                background:#fbe6ef;
+                display:flex;
+                justify-content:center;
+                align-items:center;
+                height:100vh;
+                margin:0;
+            }
+
+            .caja{
+                background:white;
+                padding:50px;
+                border-radius:25px;
+                text-align:center;
+                box-shadow:0 0 15px rgba(0,0,0,0.1);
+            }
+
+            h1{
+                color:#ff4f97;
+            }
+
+            p{
+                font-size:18px;
+            }
+        </style>
+    </head>
+    <body>
+        <div class="caja">
+            <h1>✅ Mensaje enviado</h1>
+            <p>Tu mensaje ha sido enviado correctamente.</p>
+        </div>
+    </body>
+    </html>
+    `);
+}
+</script>
+
+</body>
+</html>
